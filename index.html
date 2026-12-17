@@ -1,56 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PayApp Marketing HQ</title>
-<meta name="description" content="Official website and legal information for PayApp Marketing HQ.">
-<style>
-body{font-family:Arial,sans-serif;max-width:850px;margin:50px auto;padding:20px;line-height:1.7;color:#202938;background:#f5f7fb}
-main{background:white;padding:30px;border-radius:14px}
-a{color:#155eef}
-</style>
+<meta name="description" content="PayApp Marketing HQ is a local marketing application for PayApp Control that plans videos and sends them to TikTok as drafts for the account owner to review and publish.">
+<meta name="robots" content="index, follow">
+<!-- Canonical URL: add after the owner approves the final GitHub Pages / custom domain URL. -->
+<link rel="stylesheet" href="./assets/legal.css">
+<link rel="stylesheet" href="./assets/home.css">
 </head>
 <body>
-<main>
-<h1>PayApp Marketing HQ</h1>
-<p>Official website and legal information.</p>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<h2>About the application</h2>
-<p>
-PayApp Marketing HQ is a locally operated marketing workflow tool
-associated with PayApp Control, a software product designed to support
-construction payment application and progress billing workflows,
-including G702/G703-style documents.
-</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="PayApp Marketing HQ home">
+      <span class="mark" aria-hidden="true">P</span>
+      <span>PayApp Marketing HQ</span>
+    </a>
+    <nav aria-label="Legal pages">
+      <a href="./terms/index.html">Terms of Service</a>
+      <a href="./privacy/index.html">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
 
-<h2>TikTok integration</h2>
-<p>
-The application may use TikTok Login Kit to let an authorized user
-connect their TikTok account.
-</p>
-<p>
-With the user's authorization, the integration may request
-<code>user.info.basic</code> to access basic profile information and
-<code>video.upload</code> to upload user-selected videos to the
-authorized user's TikTok inbox as drafts.
-</p>
-<p>
-The draft upload workflow does not automatically publish videos
-publicly. The user must review the draft in TikTok and independently
-decide whether to publish it.
-</p>
+<main class="wrap" id="main">
 
-<h2>Legal documents</h2>
-<ul>
-<li><a href="terms.html">Terms of Service</a></li>
-<li><a href="privacy.html">Privacy Policy</a></li>
-</ul>
+  <section class="legal-card hero">
+    <p class="eyebrow">Marketing operations for PayApp Control</p>
+    <h1>PayApp Marketing HQ</h1>
+    <p class="lead">Plan marketing videos for PayApp Control, then send them to TikTok as <strong>drafts</strong> that you review, edit and publish yourself inside TikTok.</p>
+    <div class="hero-actions">
+      <a class="btn" href="./terms/index.html">Read the Terms of Service</a>
+      <a class="btn ghost" href="./privacy/index.html">Read the Privacy Policy</a>
+    </div>
+  </section>
 
-<h2>Contact</h2>
-<p>Legal owner: [OWNER OR ORGANIZATION NAME]</p>
-<p>Email: [APPROVED CONTACT EMAIL]</p>
-<p>Last updated: [YYYY-MM-DD]</p>
+  <div class="grid">
+    <section class="legal-card">
+      <h2>What it is</h2>
+      <p>PayApp Marketing HQ is a locally operated Windows application for planning, drafting, scheduling and tracking marketing content. Its dashboard runs only on the operator's own computer at a loopback address such as <code>http://127.0.0.1:8765/</code>; there is no public login page and no cloud account.</p>
+      <p>The operator plans a video, selects the final file, and decides when to send it to a connected social account.</p>
+    </section>
+
+    <section class="legal-card">
+      <h2>Built for PayApp Control</h2>
+      <p>PayApp Control supports subcontractor payment application and progress billing workflows, including G702/G703-style document workflows. PayApp Marketing HQ is the marketing workflow application used alongside it.</p>
+      <p class="note">PayApp Control is not an official AIA product and is not affiliated with or endorsed by the American Institute of Architects (AIA).</p>
+    </section>
+  </div>
+
+  <section class="legal-card">
+    <h2>The TikTok draft-upload workflow</h2>
+    <ol class="steps">
+      <li><span class="step-num" aria-hidden="true">1</span><div><strong>Connect the account.</strong> TikTok Login Kit asks the account owner to sign in and consent. The <code>user.info.basic</code> scope lets the app show which account is connected. The app never sees the TikTok password.</div></li>
+      <li><span class="step-num" aria-hidden="true">2</span><div><strong>Select and approve a video.</strong> The owner chooses a local video file and approves that exact content version inside the app.</div></li>
+      <li><span class="step-num" aria-hidden="true">3</span><div><strong>Send it as a draft.</strong> The Content Posting API's <code>video.upload</code> scope delivers the file to the account owner's TikTok inbox. The app reports the real upload status, never a local-only "success".</div></li>
+      <li><span class="step-num" aria-hidden="true">4</span><div><strong>Review and post in TikTok.</strong> The owner opens TikTok, edits the draft, and decides whether to publish it. The app does not publish publicly on its own.</div></li>
+    </ol>
+    <p class="note">This application requests only <code>user.info.basic</code> and <code>video.upload</code>. It does not request <code>video.publish</code> and does not automatically create public posts.</p>
+  </section>
+
+  <section class="legal-card">
+    <h2>What it doesn't do</h2>
+    <ul>
+      <li>It does not post to TikTok without an explicit owner action.</li>
+      <li>It does not publish a draft as a public post; the owner does that inside TikTok.</li>
+      <li>It does not collect passwords, MFA codes or session cookies.</li>
+      <li>It does not sell data or run advertising trackers.</li>
+    </ul>
+  </section>
+
+  <section class="legal-card">
+    <h2>Legal &amp; contact</h2>
+    <p>Use of the application is governed by these documents:</p>
+    <ul>
+      <li><a href="./terms/index.html">Terms of Service</a></li>
+      <li><a href="./privacy/index.html">Privacy Policy</a> (including how TikTok data is handled and how to delete it)</li>
+    </ul>
+    <div class="contact-box">
+      <p>Email: <a href="mailto:payappcontrol.support@gmail.com">payappcontrol.support@gmail.com</a></p>
+      <p>Operator: <span class="owner-field" title="Public-facing name supplied by the owner; legal entity not confirmed">Marketing Automation App</span> (public-facing name; legal entity not confirmed)</p>
+    </div>
+    <p class="note">TikTok is an independent third-party service and does not endorse this application.</p>
+  </section>
+
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 PayApp Marketing HQ</span>
+    <span><a href="./terms/index.html">Terms of Service</a> · <a href="./privacy/index.html">Privacy Policy</a> · <a href="mailto:payappcontrol.support@gmail.com">Contact</a></span>
+  </div>
+</footer>
 </body>
 </html>
