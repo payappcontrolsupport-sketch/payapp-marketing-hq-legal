@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — PayApp Marketing HQ</title>
-<meta name="description" content="Privacy Policy for PayApp Marketing HQ, a local marketing application for PayApp Control that uploads videos to TikTok as drafts.">
+<meta name="description" content="Privacy Policy for PayApp Marketing HQ, a local marketing application for PayApp Control that connects to social platforms such as TikTok and Pinterest only when you authorize it.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://payappcontrolsupport-sketch.github.io/payapp-marketing-hq-legal/privacy/">
 <link rel="stylesheet" href="../assets/legal.css">
@@ -29,10 +29,10 @@
   <article class="legal-card">
     <h1>Privacy Policy</h1>
     <p class="subtitle">PayApp Marketing HQ, a local marketing application for PayApp Control</p>
-    <p class="effective">Last updated: December 17, 2026 · Effective date: December 17, 2026</p>
+    <p class="effective">Last updated: December 18, 2026 · Effective date: December 17, 2026</p>
 
     <div class="summary">
-      <p><strong>In short:</strong> PayApp Marketing HQ runs on your own Windows computer. Your content, media and connection records are stored locally. TikTok and Gmail token fields are encrypted with Windows DPAPI, but the local SQLite database as a whole is not encrypted. Data leaves your machine when you choose to connect an account, upload a video, or use AI features: TikTok receives the video and upload data you send, and the local OpenCode server forwards AI requests to the model provider you configured, where what that provider receives is outside this app. The app does not sell your data and contains no advertising trackers.</p>
+      <p><strong>In short:</strong> PayApp Marketing HQ runs on your own Windows computer. Your content, media and connection records are stored locally. TikTok, Pinterest and Gmail token fields are encrypted with Windows DPAPI, but the local SQLite database as a whole is not encrypted. Data leaves your machine when you choose to connect an account, publish or upload content, or use AI features: TikTok receives the video and upload data you send, Pinterest receives the Pin content and queries you approve, and the local OpenCode server forwards AI requests to the model provider you configured, where what that provider receives is outside this app. The app does not sell your data and contains no advertising trackers.</p>
     </div>
 
     <h2 id="who">1. Who we are</h2>
@@ -40,7 +40,7 @@
     <p>Contact: <a href="mailto:payappcontrol.support@gmail.com">payappcontrol.support@gmail.com</a>.</p>
 
     <h2 id="scope">2. Scope</h2>
-    <p>This policy covers the Application as a locally installed Windows product and the TikTok integration it offers (Login Kit and the Content Posting API draft workflow). It does not cover TikTok itself, other platforms, or websites you reach through links.</p>
+    <p>This policy covers the Application as a locally installed Windows product and the platform integrations it offers, including TikTok (Login Kit and the Content Posting API draft workflow) and Pinterest (OAuth 2.0 connection, board discovery, Pin publishing and Pin analytics). It does not cover TikTok, Pinterest, other platforms, or websites you reach through links: each platform's own privacy policy governs the data it holds.</p>
 
     <h2 id="local-data">3. Information stored on your device</h2>
     <p>The Application stores the following in its local data directory on your Windows PC (SQLite database, media folder and configuration files):</p>
@@ -50,8 +50,9 @@
       <tbody>
         <tr><td>Application settings and marketing records (campaigns, content drafts, job and approval history, analytics you import)</td><td>To run the dashboard and keep an audit trail</td><td>Local SQLite database</td></tr>
         <tr><td>Videos and images you choose to use</td><td>To prepare and upload content you select</td><td>Local media folder (or the path you select inside the app data folder)</td></tr>
-        <tr><td>TikTok OAuth access and refresh tokens, the TikTok client secret you enter in the app, and Gmail OAuth tokens (when you use the Gmail connector)</td><td>To keep connections working and to call the API only when you ask</td><td>Token fields encrypted with Windows DPAPI (per-user ciphertext): TikTok tokens and client secret in the local database; Gmail tokens at the default path <code>data/credentials/gmail_tokens.dpapi</code></td></tr>
-        <tr><td>Connection metadata (account display name, granted scope names, token expiry times, connection state)</td><td>To show honest connection status in the dashboard</td><td>Local database</td></tr>
+        <tr><td>TikTok and Pinterest OAuth access and refresh tokens, the TikTok/Pinterest client secrets you enter in the app, and Gmail OAuth tokens (when you use the Gmail connector)</td><td>To keep connections working and to call the API only when you ask</td><td>Token fields encrypted with Windows DPAPI (per-user ciphertext): TikTok and Pinterest tokens and client secrets in the local database; Gmail tokens at the default path <code>data/credentials/gmail_tokens.dpapi</code></td></tr>
+        <tr><td>Connection metadata (account display name, granted scope names, token expiry times, connection state, selected Pinterest board id and name)</td><td>To show honest connection status in the dashboard</td><td>Local database</td></tr>
+        <tr><td>Pinterest Pin drafts and publication records (title, description, keywords, alt text, destination URL, media reference, provider Pin id/URL, publication status)</td><td>To prepare, approve and audit each publication you request</td><td>Local database and media folder</td></tr>
         <tr><td>Audit events (event type, platform, status, non-secret identifiers)</td><td>Security and traceability</td><td>Local database</td></tr>
         <tr><td>Gmail connection metadata (account email, connection state, expiry)</td><td>To show honest connection status</td><td>Plaintext JSON with owner-only permissions (<code>data/credentials/gmail_connection.json</code>)</td></tr>
         <tr><td>Database backups</td><td>Safety copies created by the app</td><td>Full SQLite snapshots in <code>data/backups/</code>, with the same protection as the live database</td></tr>
@@ -70,50 +71,66 @@
     </ul>
     <p>TikTok processes this information on its own systems under the <a href="https://www.tiktok.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">TikTok Privacy Policy</a> and <a href="https://www.tiktok.com/legal/terms-of-service" rel="noopener noreferrer" target="_blank">TikTok Terms of Service</a>. TikTok's handling of your data, including its global infrastructure, retention and account settings, is controlled by TikTok, not by us.</p>
 
-    <h2 id="other-services">5. Other third-party services</h2>
+    <h2 id="pinterest">5. What is sent to Pinterest</h2>
+    <p>Pinterest is an independent third-party service. When you connect a Pinterest account, you are redirected to Pinterest's own authorization page, where you sign in and consent directly with Pinterest. We never see or store your Pinterest password, MFA codes or session cookies.</p>
+    <p>After you authorize the Application, the following is exchanged with Pinterest's API (v5):</p>
+    <ul>
+      <li><strong>Authorization data:</strong> the authorization code returned to the local callback, exchanged on your PC for access and refresh tokens using your app's client id and secret.</li>
+      <li><strong><code>user_accounts:read</code> scope:</strong> your Pinterest username, so the app can show which account is connected, and (only when you request it) account-level analytics.</li>
+      <li><strong><code>boards:read</code> / <code>boards:write</code> scopes:</strong> the list of your boards so you can choose a destination. The app only creates or changes a board if you explicitly ask it to.</li>
+      <li><strong><code>pins:read</code> / <code>pins:write</code> scopes:</strong> the Pin you explicitly approve (title, description, destination link, alt text, image URL, or an uploaded video plus its cover image URL and board id), its creation status, and (only when you request it) its analytics.</li>
+    </ul>
+    <p>Each Pin is published only after your explicit approval of that specific Pin. Nothing is posted automatically or on a schedule, and the Application does not mass-publish. With Pinterest Trial access, created Pins are visible only to their creator; with Standard access they can be public. The access tier is controlled by Pinterest.</p>
+    <p>Pinterest processes this information on its own systems under the <a href="https://policy.pinterest.com/en/privacy-policy" rel="noopener noreferrer" target="_blank">Pinterest Privacy Policy</a> and the <a href="https://policy.pinterest.com/en/developer-guidelines" rel="noopener noreferrer" target="_blank">Pinterest Developer Guidelines</a>. Pinterest's handling of your data, including retention and account settings, is controlled by Pinterest, not by us.</p>
+
+    <h2 id="other-services">6. Other third-party services</h2>
     <p>The Application includes optional connectors to other services (for example Gmail or other social platforms). A connector is used only after you configure and authorize it, and data is sent to that provider only when you trigger the corresponding action. Each provider's own privacy policy then applies.</p>
     <p><strong>AI features and model providers.</strong> The dashboard sends prompts and content to an OpenCode server running on your own PC (loopback). That local server forwards requests to whatever model provider you configured. This Application does not control which provider you chose or what it receives; that provider's terms and privacy policy apply. What model providers receive is outside this repository and <strong>unknown</strong> to us.</p>
 
-    <h2 id="not-collected">6. What we do not do</h2>
+    <h2 id="not-collected">7. What we do not do</h2>
     <ul>
       <li>We do not sell or rent personal information.</li>
       <li>We do not run advertising trackers or upload telemetry from the Application; there is no analytics beacon in the local dashboard.</li>
-      <li>We do not collect your TikTok password, MFA codes or session cookies.</li>
-      <li>We do not access your TikTok account except through the permissions you grant.</li>
+      <li>We do not collect your TikTok or Pinterest password, MFA codes or session cookies.</li>
+      <li>We do not access your social accounts except through the permissions you grant.</li>
     </ul>
 
-    <h2 id="retention">7. Retention</h2>
+    <h2 id="retention">8. Retention</h2>
     <ul>
       <li><strong>No automatic retention:</strong> automatic expiry or purge is <strong>not implemented</strong>. Unless you delete them, the app keeps marketing records, TikTok upload and publication history, audit events, permission rows, settings, media files and database backups indefinitely.</li>
       <li><strong>On your device:</strong> data stays until you delete it, disconnect an account, or uninstall the Application. There is no cloud service operated by us, so there is no cloud retention on our side.</li>
       <li><strong>TikTok tokens:</strong> kept until you disconnect, the token expires or is revoked, or TikTok rotates/invalidates it. Per TikTok's documentation, access tokens last about 2 hours and refresh tokens about 180 days; the app stores both encrypted and refreshes as needed. Superseded token ciphertext rows are not deleted on refresh.</li>
       <li><strong>Disconnecting TikTok:</strong> deletes the stored access and refresh tokens and clears the saved account identity, but leaves permission rows, publication history, audit events, media files, database backups and the developer client secret. Whether TikTok revokes the refresh token server-side is <strong>unknown</strong>.</li>
+      <li><strong>Pinterest tokens:</strong> kept until you disconnect, the token expires or is revoked, or Pinterest rotates/invalidates it. Per Pinterest's documentation, access tokens last about 30 days and the continuous refresh token about 60 days (refreshable while kept active). Both are stored encrypted and refreshed as needed; superseded token ciphertext rows are not deleted on refresh.</li>
+      <li><strong>Disconnecting Pinterest:</strong> asks Pinterest to revoke the stored access and refresh tokens (best effort, result not recorded), then deletes the local tokens and clears the saved account identity. It leaves permission rows, publication history, audit events, media files, database backups and the developer app secret.</li>
+      <li><strong>Published Pins:</strong> remain on Pinterest until you delete them there, or as Pinterest otherwise retains them under its policy.</li>
       <li><strong>Gmail tokens:</strong> kept until you disconnect Gmail or they expire. Disconnecting Gmail clears the local tokens but does not revoke them with Google.</li>
       <li><strong>Uploaded drafts:</strong> remain in your TikTok inbox until you post or discard them in TikTok, or as TikTok otherwise retains them under its policy.</li>
       <li><strong>Upload snapshot:</strong> during an upload the Application may create a temporary verified copy of the selected video; it is deleted after the upload attempt finishes, but it can remain if the process is killed mid-upload.</li>
       <li><strong>Backups and OS copies:</strong> database backups stay until you delete them. Windows Backup, OneDrive, File History or other OS-level tools may also copy the app data folder; whether they do is outside the Application's control and <strong>unknown</strong>.</li>
     </ul>
 
-    <h2 id="deletion">8. Your choices, rights and deletion</h2>
+    <h2 id="deletion">9. Your choices, rights and deletion</h2>
     <ul>
       <li><strong>Disconnect TikTok in the app:</strong> clears the stored access and refresh tokens for that account, clears pending OAuth state, and clears the saved account identity. It asks TikTok to revoke the current access token on a best-effort basis and does not record whether that succeeded; whether TikTok also revokes the refresh token is <strong>unknown</strong>. It does not delete permission rows, publication history, audit events, media files, database backups or the developer client secret.</li>
-      <li><strong>Revoke access on TikTok:</strong> you can also remove the Application's access from your TikTok account settings at any time.</li>
+      <li><strong>Disconnect Pinterest in the app:</strong> asks Pinterest to revoke the stored access and refresh tokens (best effort, result not recorded), then deletes the local tokens and clears the saved account identity. It does not delete permission rows, publication history, audit events, media files, database backups or the developer app secret.</li>
+      <li><strong>Revoke access on the platform:</strong> you can also remove the Application's access from your TikTok or Pinterest account settings at any time.</li>
       <li><strong>No in-app deletion for everything:</strong> there is no in-app action that deletes publication history, audit events, permission rows, settings or developer app secrets. To delete all local data, close the app and delete its data directory (database, media, credentials, secrets and backups) or uninstall the release folder. Back up anything you want to keep first.</li>
       <li><strong>Access, correction, portability, restriction, objection, withdrawal of consent:</strong> because the data lives on your computer, you can exercise most of these directly by inspecting, editing or deleting the files. For anything stored by TikTok, use TikTok's tools. You can contact us at the address above for deletion assistance and we will help where we can.
         Depending on where you live (for example under the GDPR or CCPA/CPRA), you may have additional statutory rights; we honor applicable rights to the extent the law applies to us. This policy does not claim that any particular jurisdiction's regime applies.</li>
     </ul>
 
-    <h2 id="security">9. Security</h2>
-    <p>Token fields are encrypted at rest with Windows Data Protection API (DPAPI), tied to your Windows user profile: TikTok access/refresh tokens and the TikTok developer client secret in a vault that refuses to store plaintext, and Gmail OAuth tokens at the default path. The SQLite database is <strong>not encrypted as a whole</strong>: other records, including account names, content, emails, publication history and audit events, rely on your Windows account and file permissions. The Google OAuth client JSON is stored as plaintext JSON. The Gmail loader also keeps a compatibility path for legacy plaintext tokens in <code>data/credentials/tokens.json</code>; whether that file still exists on your installation is <strong>unknown</strong>.</p>
+    <h2 id="security">10. Security</h2>
+    <p>Token fields are encrypted at rest with Windows Data Protection API (DPAPI), tied to your Windows user profile: TikTok and Pinterest access/refresh tokens and their developer client secrets in a vault that refuses to store plaintext, and Gmail OAuth tokens at the default path. The SQLite database is <strong>not encrypted as a whole</strong>: other records, including account names, content, emails, publication history and audit events, rely on your Windows account and file permissions. The Google OAuth client JSON is stored as plaintext JSON. The Gmail loader also keeps a compatibility path for legacy plaintext tokens in <code>data/credentials/tokens.json</code>; whether that file still exists on your installation is <strong>unknown</strong>.</p>
     <p>The local dashboard binds only to loopback addresses (127.0.0.1 / ::1), is guarded by administrator authentication and CSRF protection for state-changing requests, and OAuth callbacks are protected by single-use, expiring state values. HTTP access logging is disabled so OAuth authorization codes are not written to logs. No method of storage is perfectly secure; if your Windows account or device is compromised, local data could be exposed, so use a secured PC account and keep Windows updated.</p>
 
-    <h2 id="children">10. Children</h2>
-    <p>The Application is a business tool and is not directed to children. You must meet TikTok's minimum age in your country to connect a TikTok account. We do not knowingly collect information from children.</p>
+    <h2 id="children">11. Children</h2>
+    <p>The Application is a business tool and is not directed to children. You must meet the minimum age required by each platform you connect (for example TikTok or Pinterest). We do not knowingly collect information from children.</p>
 
-    <h2 id="changes">11. Changes to this policy</h2>
+    <h2 id="changes">12. Changes to this policy</h2>
     <p>We may update this policy. The last-updated date at the top shows the current draft version; an effective date is set only after owner approval. Material changes will be reflected on this page (and, where required, notified through the Application or its website).</p>
 
-    <h2 id="contact">12. Contact</h2>
+    <h2 id="contact">13. Contact</h2>
     <div class="contact-box">
       <p><strong>Email:</strong> <a href="mailto:payappcontrol.support@gmail.com">payappcontrol.support@gmail.com</a></p>
       <p><strong>Operator:</strong> <span class="owner-field" title="Public-facing name supplied by the owner; legal entity not confirmed">Marketing Automation App</span> (public-facing name; legal entity not confirmed)</p>
